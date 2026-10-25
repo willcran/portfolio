@@ -1,3 +1,12 @@
+const LASTFM_USERNAME = "mr_awesomesauce";
+const LASTFM_API_KEY = "ab84a1134ca898660e5c84a313ce3c5d";
+
+const listeningStatus = document.querySelector("#listening-status");
+const listeningLabel = document.querySelector("#listening-label");
+const listeningTrack = document.querySelector("#listening-track");
+const listeningArtwork = document.querySelector("#listening-artwork");
+const listeningArtist = document.querySelector("#listening-artist");
+
 const USERNAME = "willcran";
 const API = "https://api.github.com";
 const grid = document.querySelector("#repo-grid");
@@ -253,3 +262,86 @@ languageFilters.addEventListener("click", event => {
 
 
 loadPortfolio();
+
+async function updateListeningStatus() {
+    const params = new URLSearchParams({
+        method: "user.getRecentTracks",
+        user: LASTFM_USERNAME,
+        api_key: LASTFM_API_KEY,
+        format: "json",
+        limit: "1"
+    });
+
+    try {
+        const response = await fetch(
+            `https://ws.audioscrobbler.com/2.0/?${params}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Last.fm request failed");
+        }
+
+        const data = await response.json();
+
+        if (data.error) {
+            throw new Error(data.message || "Last.fm API error");
+        }
+
+        const tracks = data.recenttracks?.track;
+        const track = Array.isArray(tracks) ? tracks[0] : tracks;
+
+        if (!track) {
+            listeningStatus.classList.remove("is-playing");
+            listeningLabel.textContent = "No recent listening activity";
+            listeningTrack.textContent = "No track available";
+            listeningArtist.textContent = "";
+            listeningArtwork.hidden = true;
+            return;
+        }
+
+        const isPlaying = track["@attr"]?.nowplaying === "true";
+        const artist = track.artist?.["#text"] || "Unknown artist";
+
+        const images = track.image || [];
+        const artwork = images.find(image =>
+            image.size === "extralarge" && image["#text"]
+        ) || images.find(image =>
+            image.size === "large" && image["#text"]
+        ) || images.find(image => image["#text"]);
+
+        listeningStatus.classList.toggle("is-playing", isPlaying);
+
+        listeningLabel.textContent = isPlaying
+            ? "Now playing"
+            : "Last played";
+
+        listeningTrack.textContent = track.name || "Unknown track";
+        listeningArtist.textContent = artist;
+
+        listeningTrack.href = track.url ||
+            `https://www.last.fm/user/${encodeURIComponent(LASTFM_USERNAME)}`;
+
+        if (artwork?.["#text"]) {
+            listeningArtwork.src = artwork["#text"];
+            listeningArtwork.alt = `Album artwork for ${track.name}`;
+            listeningArtwork.hidden = false;
+        } else {
+            listeningArtwork.removeAttribute("src");
+            listeningArtwork.alt = "";
+            listeningArtwork.hidden = true;
+        }
+
+    } catch (error) {
+        console.error("Last.fm status error:", error);
+        listeningStatus.classList.remove("is-playing");
+        listeningLabel.textContent = "Status unavailable";
+        listeningTrack.textContent = "View Last.fm profile";
+        listeningArtist.textContent = "";
+        listeningTrack.href =
+            `https://www.last.fm/user/${encodeURIComponent(LASTFM_USERNAME)}`;
+        listeningArtwork.hidden = true;
+    }
+}
+
+updateListeningStatus();
+setInterval(updateListeningStatus, 30000);

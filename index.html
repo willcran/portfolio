@@ -38,7 +38,7 @@
               <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.61 5.22-5.09 5.49.4.35.76 1.02.76 2.06v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
             </svg> View GitHub Profile
           </a>            
-          <a class="button" href="#projects">Explore projects <span aria-hidden="true">↓</span></a>
+          <a class="button" href="#projects">Explore projects <span aria-hidden="true">⌄</span></a>
           </div>
         </div>
       </div>
@@ -47,6 +47,40 @@
         <span class="stat"><strong>…</strong> followers</span>
         <span class="stat"><strong>…</strong> following</span>
       </div>
+
+      <div id="listening-status" class="listening-card" aria-live="polite">
+        <img
+          id="listening-artwork"
+          class="listening-artwork"
+          alt="Album artwork"
+          width="72"
+          height="72"
+          hidden
+        >
+
+        <div class="listening-details">
+          <div class="listening-status-label">
+            <span class="listening-equalizer" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+            <span id="listening-label">Checking Last.fm...</span>
+          </div>
+
+          <a
+            id="listening-track"
+            class="listening-track"
+            href="https://www.last.fm/user/willcran"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Loading track...</a>
+
+          <span id="listening-artist" class="listening-artist"></span>
+        </div>
+      </div>
+
+
       <p id="profile-status" class="subhead" role="status" style="margin-top:14px">Loading live GitHub profile…</p>
     </section>
 
