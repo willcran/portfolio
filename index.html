@@ -1,116 +1,331 @@
+
 <!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Projects, experiments and things I've built.">
+
+  <meta
+    name="description"
+    content="Projects, experiments and things I've built."
+  >
+  <meta name="theme-color" content="#f8f7fc">
+
+  <meta name="color-scheme" content="light dark">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@1..144,25..151,1..1000,100&display=swap" rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wdth,wght,ROND@1..144,150,800,100&display=swap" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0"
+    rel="stylesheet"
+  >
+
+  <script type="importmap">
+    {
+      "imports": {
+        "@material/web/": "https://esm.run/@material/web/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    import '@material/web/all.js';
+  </script>
+
   <link rel="stylesheet" href="styles.css">
-  <title>~/willcran</title>
+
+  <title>will</title>
 </head>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0">
+  <defs>
+    <clipPath id="cookie-shape" clipPathUnits="objectBoundingBox">
+      <path d="M0.946 0.6189C0.9454 0.724 0.8759 0.82 0.7703 0.8501C0.7511 0.8556 0.7328 0.8634 0.7157 0.8734C0.6991 0.883 0.6837 0.8946 0.6698 0.908C0.6693 0.9085 0.6688 0.909 0.6683 0.9095C0.5744 1 0.4257 0.9999 0.332 0.9092C0.3176 0.8953 0.3016 0.8833 0.2845 0.8735C0.2678 0.864 0.2501 0.8564 0.2316 0.8511C0.2309 0.8509 0.2302 0.8507 0.2296 0.8505C0.1244 0.8203 0.0552 0.7247 0.0543 0.62C0.0542 0.5999 0.0565 0.5794 0.0616 0.5591C0.0712 0.521 0.0712 0.4812 0.0617 0.4431C0.0616 0.4424 0.0614 0.4417 0.0612 0.441C0.0562 0.421 0.0539 0.4009 0.054 0.3811C0.0545 0.2961 0.1 0.2171 0.1732 0.1741C0.1906 0.1638 0.2095 0.1557 0.2297 0.1499C0.2674 0.1391 0.3019 0.1192 0.3302 0.092C0.3307 0.0915 0.3312 0.091 0.3317 0.0905C0.3465 0.0762 0.3628 0.0641 0.38 0.0543C0.4538 0.0123 0.545 0.0122 0.6189 0.054C0.6364 0.0639 0.6529 0.0762 0.668 0.0908C0.6963 0.1181 0.7307 0.1381 0.7684 0.1489C0.7691 0.1491 0.7698 0.1493 0.7704 0.1495C0.7903 0.1552 0.8089 0.1632 0.8259 0.1732C0.8993 0.2161 0.945 0.2951 0.9457 0.38C0.9458 0.4001 0.9435 0.4206 0.9384 0.4409C0.9288 0.479 0.9288 0.5188 0.9383 0.5569C0.9384 0.5576 0.9386 0.5583 0.9388 0.559C0.9438 0.579 0.9461 0.5991 0.946 0.6189Z"/>
+    </clipPath>
+  </defs>
+</svg>
+
 <body>
-  <header>
+  <!-- <header class="top-app-bar">
     <div class="wrap nav">
-      <a class="wordmark" href="#" aria-label="Home"><span>~/</span>willcran</a>
+      <a class="wordmark" href="#" aria-label="willcran home">
+        <span>~/</span>willcran
+      </a>
+
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#projects">Projects</a>
-        <a id="nav-github" href="https://github.com/willcran" target="_blank" rel="noreferrer">GitHub</a>
+
+        <a
+          id="nav-github"
+          href="https://github.com/willcran"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          GitHub
+          <md-icon>open_in_new</md-icon>
+        </a>
       </nav>
     </div>
-  </header>
+  </header> -->
 
   <main>
+    <!-- PROFILE -->
     <section class="hero wrap" aria-labelledby="profile-name">
-      <div class="profile">
-        <img id="avatar" class="avatar" src="https://github.com/willcran.png" alt="GitHub profile picture" width="116" height="116">
-        <div>
-          <h1 id="profile-name">willcran</h1>
-          <p class="bio" id="bio">Projects, experiments and things I've built.</p>
-          <div class="profile-links">
-          <a href="https://github.com/willcran" class="button primary" id="profile-button" target="_blank" rel="noopener noreferrer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="18"
-              height="18"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
+      <div class="hero-main">
+        <div class="profile">
+          <div class="avatar-frame">
+            <img
+              id="avatar"
+              class="avatar"
+              src="https://github.com/willcran.png"
+              alt="GitHub profile picture"
+              width="144"
+              height="144"
             >
-              <path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.32-3.76-1.32-.5-1.29-1.24-1.63-1.24-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.71-1.49-2.47-.28-5.07-1.24-5.07-5.5 0-1.21.43-2.2 1.15-2.98-.12-.28-.5-1.41.11-2.94 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.66.11 2.94.72.78 1.15 1.77 1.15 2.98 0 4.27-2.61 5.22-5.09 5.49.4.35.76 1.02.76 2.06v3.09c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
-            </svg> View GitHub Profile
-          </a>            
-          <a class="button" href="#projects">Explore projects <span aria-hidden="true">⌄</span></a>
+          </div>
+
+          <div class="profile-content">
+            <h1 id="profile-name">willcran</h1>
+
+            <p class="bio" id="bio">
+              Projects, experiments and things I've built.
+            </p>
+
+            <div class="profile-links">
+              <md-filled-button
+                id="profile-button"
+                href="https://github.com/willcran"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <md-icon slot="icon">code</md-icon>
+                View GitHub profile
+              </md-filled-button>
+
+              <md-outlined-button href="#projects">
+                <md-icon slot="icon">grid_view</md-icon>
+                Explore projects
+              </md-outlined-button>
+            </div>
           </div>
         </div>
-      </div>
-      <div class="stats" id="stats" aria-label="GitHub profile statistics">
-        <span class="stat"><strong>…</strong> public repositories</span>
-        <span class="stat"><strong>…</strong> followers</span>
-        <span class="stat"><strong>…</strong> following</span>
-      </div>
 
-      <div id="listening-status" class="listening-card" aria-live="polite">
-        <img
-          id="listening-artwork"
-          class="listening-artwork"
-          alt="Album artwork"
-          width="72"
-          height="72"
-          hidden
-        >
-
-        <div class="listening-details">
-          <div class="listening-status-label">
-            <span class="listening-equalizer" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
+        <div class="profile-status-row">
+          <span
+            id="profile-status"
+            class="profile-status"
+            role="status"
+          >
+            <span class="status-indicator"></span>
+            Loading live GitHub profile…
           </span>
-            <span id="listening-label">Checking Last.fm...</span>
-          </div>
-
-          <a
-            id="listening-track"
-            class="listening-track"
-            href="https://www.last.fm/user/willcran"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Loading track...</a>
-
-          <span id="listening-artist" class="listening-artist"></span>
         </div>
       </div>
 
+      <!-- PROFILE INFORMATION -->
+      <aside class="profile-aside">
+        <section
+          class="stats-panel"
+          aria-label="GitHub profile statistics"
+        >
+          <div class="panel-heading">
+            <span class="panel-icon">
+              <md-icon>bar_chart</md-icon>
+            </span>
+            <span>GitHub overview</span>
+          </div>
 
-      <p id="profile-status" class="subhead" role="status" style="margin-top:14px">Loading live GitHub profile…</p>
+          <div class="stats" id="stats">
+            <div class="stat">
+              <strong>…</strong>
+              <span>Repositories</span>
+            </div>
+
+            <div class="stat">
+              <strong>…</strong>
+              <span>Followers</span>
+            </div>
+
+            <div class="stat">
+              <strong>…</strong>
+              <span>Following</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- LAST.FM -->
+        <section
+          id="listening-status"
+          class="listening-card"
+          aria-live="polite"
+        >
+          <div class="listening-heading">
+            <span class="listening-icon">
+              <md-icon>graphic_eq</md-icon>
+            </span>
+
+            <span>Listening activity</span>
+
+            <span class="listening-live">
+              <span class="live-dot"></span>
+              <span id="listening-label">
+                Checking Last.fm...
+              </span>
+            </span>
+          </div>
+
+          <div class="listening-content">
+            <img
+              id="listening-artwork"
+              class="listening-artwork"
+              alt="Album artwork"
+              width="68"
+              height="68"
+              hidden
+            >
+
+            <div class="listening-details">
+              <a
+                id="listening-track"
+                class="listening-track"
+                href="https://www.last.fm/user/mr_awesomesauce"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Loading track...
+              </a>
+
+              <span
+                id="listening-artist"
+                class="listening-artist"
+              ></span>
+            </div>
+
+            <md-icon class="listening-link-icon">
+              open_in_new
+            </md-icon>
+          </div>
+        </section>
+      </aside>
     </section>
 
-    <section class="projects wrap" id="projects" aria-labelledby="projects-title">
+    <!-- PROJECTS -->
+    <section
+      class="projects wrap"
+      id="projects"
+      aria-labelledby="projects-title"
+    >
       <div class="section-head">
         <div>
-          <h2 id="projects-title">GitHub repositories</h2>
-          <p class="subhead">All of my public repositories. You can sort by language.. if you want.</p>
+          <p class="eyebrow">Things I've worked on</p>
+
+          <h2 id="projects-title">
+            Projects and repositories
+          </h2>
+
+          <p class="subhead">
+            A collection of my public GitHub repositories.
+          </p>
         </div>
-        <a class="text-link" id="all-repos" href="https://github.com/willcran?tab=repositories" target="_blank" rel="noreferrer">All repositories ↗</a>
-      </div>
-      <div class="controls">
-        <input id="search" type="search" placeholder="Search repositories…" aria-label="Search repositories">
-        <div
-          id="language-filters"
-          class="language-filters"
-          aria-label="Filter by programming language"
+
+        <md-outlined-button
+          id="all-repos"
+          href="https://github.com/willcran?tab=repositories"
+          target="_blank"
+          rel="noopener noreferrer"
         >
-          <button class="filter-chip active" type="button" data-language="" aria-pressed="true">
-            All languages
-          </button>
+          All repositories
+          <md-icon slot="icon">open_in_new</md-icon>
+        </md-outlined-button>
+      </div>
+
+      <!-- REPOSITORY FILTERS -->
+      <div class="repository-toolbar">
+        <md-filled-text-field
+          id="search"
+          type="search"
+          label="Search repositories"
+          placeholder="Try a project name or language"
+          aria-label="Search repositories"
+        >
+          <md-icon slot="leading-icon">search</md-icon>
+        </md-filled-text-field>
+
+        <div class="filter-area">
+          <div class="filter-heading">
+            <span>Filter by language</span>
+          </div>
+
+          <md-chip-set
+            id="language-filters"
+            class="language-filters"
+            aria-label="Filter by programming language"
+          >
+            <md-filter-chip
+              label="All languages"
+              data-language=""
+              selected
+            ></md-filter-chip>
+          </md-chip-set>
         </div>
       </div>
-      <div id="repo-grid" class="grid" aria-live="polite">
-        <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+
+      <!-- REPOSITORY RESULTS -->
+      <div class="results-heading">
+        <h3>Repositories</h3>
+
+        <span class="results-caption">
+          Sorted alphabetically
+        </span>
       </div>
-      <p id="repo-empty" class="empty hidden">No repositories match those filters, FOOL</p>
-      <div id="api-notice" class="notice hidden" role="status"></div>
+
+      <div
+        id="repo-grid"
+        class="grid"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+        <div class="skeleton"></div>
+      </div>
+
+      <p id="repo-empty" class="empty hidden">
+        No repositories match those filters.
+      </p>
+
+      <div
+        id="api-notice"
+        class="notice hidden"
+        role="status"
+      ></div>
     </section>
   </main>
-  <script src="script.js"></script>
+
+  <!-- FOOTER -->
+  <!-- <footer>
+    <div class="wrap footer-inner">
+      <a class="wordmark footer-wordmark" href="#">
+        <span>~/</span>willcran
+      </a>
+
+      <a
+        href="https://github.com/willcran"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        GitHub
+        <md-icon>open_in_new</md-icon>
+      </a>
+    </div>
+  </footer> -->
+
+  <script src="script.js" defer></script>
 </body>
 </html>
