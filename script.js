@@ -157,7 +157,6 @@ async function loadPortfolio() {
             headers: {
                 Accept: "application/vnd.github+json"
             },
-            cache: "no-store"
         });
 
         if (!profileResponse.ok) {
@@ -184,7 +183,7 @@ async function loadPortfolio() {
         document.querySelector("#bio").textContent =
             profile.bio || "No GitHub bio added yet.";
 
-        document.querySelector("#nav-github").href = profile.html_url;
+        // document.querySelector("#nav-github").href = profile.html_url;
         document.querySelector("#profile-button").href = profile.html_url;
         document.querySelector("#all-repos").href =
             `${profile.html_url}?tab=repositories`;
@@ -270,16 +269,16 @@ async function loadPortfolio() {
         document.querySelector("#profile-status").textContent =
             "Could not refresh live GitHub data.";
 
-        notice.textContent =
-            `${error.message} The page still links to github.com/${USERNAME}. If this continues, check your connection or GitHub API status.`;
+        notice.innerHTML =
+            `${error.message} The page still links to <a class=highlight href="github.com/${USERNAME}">github.com/${USERNAME}</a>. If this continues, check your connection or GitHub API status.`;
 
         notice.classList.remove("hidden");
 
         if (!repositories.length) {
             grid.innerHTML = "";
 
-            empty.textContent =
-                "Repositories could not be loaded. Open the GitHub profile to view them.";
+            empty.innerHTML =
+                `Repositories could not be loaded. Open the <a class=highlight href="github.com/${USERNAME}">GitHub</a> profile to view them.`;
 
             empty.classList.remove("hidden");
         }

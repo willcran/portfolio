@@ -577,12 +577,6 @@ md-outlined-button md-icon {
   overflow-wrap: anywhere;
 }
 
-.listening-link-icon {
-  flex: 0 0 auto;
-  color: var(--muted);
-  font-size: 18px;
-}
-
 /* =========================================
    PROJECTS
 ========================================= */
@@ -884,6 +878,10 @@ h3 {
 .notice {
   margin-top: 18px;
   text-align: left;
+}
+
+.highlight:hover {
+    text-decoration: underline;
 }
 
 /* =========================================
