@@ -1,6 +1,6 @@
 
-const LASTFM_USERNAME = "mr_awesomesauce";
-const LASTFM_API_KEY = "ab84a1134ca898660e5c84a313ce3c5d";
+const LISTENBRAINZ_USERNAME = "willcran";
+const LISTENBRAINZ_API = "https://api.listenbrainz.org/1";
 
 const listeningStatus = document.querySelector("#listening-status");
 const listeningLabel = document.querySelector("#listening-label");
@@ -220,13 +220,10 @@ async function loadPortfolio() {
             repositories.map(repo => repo.language).filter(Boolean)
         )].sort((a, b) => a.localeCompare(b));
 
-        // Clear existing filter chips.
         languageFilters.innerHTML = "";
 
-        // All languages chip.
         addLanguageChip("", "All languages", repositories.length);
 
-        // Language groups.
         const languageGroups = [
             {
                 label: "Web Development",
@@ -252,7 +249,6 @@ async function loadPortfolio() {
             );
         });
 
-        // Individual language chips.
         languages.forEach(language => {
             if (["HTML", "CSS", "JavaScript", "TypeScript"].includes(language)) return;
 
@@ -270,7 +266,7 @@ async function loadPortfolio() {
             "Could not refresh live GitHub data.";
 
         notice.innerHTML =
-            `${error.message} The page still links to <a class=highlight href="github.com/${USERNAME}">github.com/${USERNAME}</a>. If this continues, check your connection or GitHub API status.`;
+            `${error.message} The page still links to <a class=highlight href="https://github.com/${USERNAME}">github.com/${USERNAME}</a>. If this continues, check your connection or GitHub API status.`;
 
         notice.classList.remove("hidden");
 
@@ -278,7 +274,7 @@ async function loadPortfolio() {
             grid.innerHTML = "";
 
             empty.innerHTML =
-                `Repositories could not be loaded. Open the <a class=highlight href="github.com/${USERNAME}">GitHub</a> profile to view them.`;
+                `Repositories could not be loaded. Open the <a class=highlight href="https://github.com/${USERNAME}">GitHub</a> profile to view them.`;
 
             empty.classList.remove("hidden");
         }
@@ -306,33 +302,130 @@ languageFilters.addEventListener("click", event => {
 // Load GitHub profile and repositories.
 loadPortfolio();
 
-// Last.fm listening status.
+
+// ListenBrainz listening status.
+
+function getArtworkCandidates(metadata) {
+    const additional = metadata.additional_info || {};
+    const mapping = metadata.mbid_mapping || {};
+
+    const candidates = [];
+
+    // Direct artwork URL, if supplied by the scrobbling client.
+    if (additional.artwork_url) {
+        candidates.push(additional.artwork_url);
+    }
+
+    // Exact Cover Art Archive image.
+    if (mapping.caa_release_mbid && mapping.caa_id) {
+        candidates.push(
+            `https://coverartarchive.org/release/${mapping.caa_release_mbid}/${mapping.caa_id}-500.jpg`
+        );
+    }
+
+    // Release artwork.
+    const releaseMBID =
+        mapping.caa_release_mbid ||
+        mapping.release_mbid ||
+        additional.release_mbid;
+
+    if (releaseMBID) {
+        candidates.push(
+            `https://coverartarchive.org/release/${releaseMBID}/front-500`
+        );
+    }
+
+    // Release group artwork fallback.
+    if (mapping.release_group_mbid) {
+        candidates.push(
+            `https://coverartarchive.org/release-group/${mapping.release_group_mbid}/front-500`
+        );
+    }
+
+    return [...new Set(candidates)];
+}
+
+function setListeningArtwork(metadata, title) {
+    const candidates = getArtworkCandidates(metadata);
+
+    listeningArtwork.onerror = null;
+    listeningArtwork.onload = null;
+
+    if (!candidates.length) {
+        listeningArtwork.removeAttribute("src");
+        listeningArtwork.alt = "";
+        listeningArtwork.hidden = true;
+        return;
+    }
+
+    let index = 0;
+
+    listeningArtwork.alt = `Album artwork for ${title}`;
+    listeningArtwork.hidden = false;
+
+    function tryNextArtwork() {
+        if (index >= candidates.length) {
+            listeningArtwork.onerror = null;
+            listeningArtwork.onload = null;
+            listeningArtwork.removeAttribute("src");
+            listeningArtwork.hidden = true;
+            return;
+        }
+
+        listeningArtwork.src = candidates[index++];
+    }
+
+    listeningArtwork.onerror = tryNextArtwork;
+    listeningArtwork.onload = () => {
+        listeningArtwork.hidden = false;
+    };
+
+    tryNextArtwork();
+}
+
 async function updateListeningStatus() {
-    const params = new URLSearchParams({
-        method: "user.getRecentTracks",
-        user: LASTFM_USERNAME,
-        api_key: LASTFM_API_KEY,
-        format: "json",
-        limit: "1"
-    });
+    const username = encodeURIComponent(LISTENBRAINZ_USERNAME);
+
+    const profileURL =
+        `https://listenbrainz.org/user/${username}`;
 
     try {
-        const response = await fetch(
-            `https://ws.audioscrobbler.com/2.0/?${params}`
+        // Check currently playing track.
+        const playingResponse = await fetch(
+            `${LISTENBRAINZ_API}/user/${username}/playing-now`,
+            { cache: "no-store" }
         );
 
-        if (!response.ok) {
-            throw new Error("Last.fm request failed");
+        if (!playingResponse.ok) {
+            throw new Error(
+                `ListenBrainz request failed (${playingResponse.status})`
+            );
         }
 
-        const data = await response.json();
+        const playingData = await playingResponse.json();
 
-        if (data.error) {
-            throw new Error(data.message || "Last.fm API error");
+        let track = playingData.payload?.playing_now
+            ? playingData.payload?.listens?.[0]
+            : null;
+
+        const isPlaying = Boolean(track);
+
+        // Otherwise retrieve the most recently played track.
+        if (!track) {
+            const recentResponse = await fetch(
+                `${LISTENBRAINZ_API}/user/${username}/listens?count=1`,
+                { cache: "no-store" }
+            );
+
+            if (!recentResponse.ok) {
+                throw new Error(
+                    `ListenBrainz history request failed (${recentResponse.status})`
+                );
+            }
+
+            const recentData = await recentResponse.json();
+            track = recentData.payload?.listens?.[0];
         }
-
-        const tracks = data.recenttracks?.track;
-        const track = Array.isArray(tracks) ? tracks[0] : tracks;
 
         if (!track) {
             listeningStatus.classList.remove("is-playing");
@@ -344,16 +437,11 @@ async function updateListeningStatus() {
             return;
         }
 
-        const isPlaying = track["@attr"]?.nowplaying === "true";
-        const artist = track.artist?.["#text"] || "Unknown artist";
+        const metadata = track.track_metadata || {};
+        const additional = metadata.additional_info || {};
 
-        const images = track.image || [];
-
-        const artwork = images.find(image =>
-            image.size === "extralarge" && image["#text"]
-        ) || images.find(image =>
-            image.size === "large" && image["#text"]
-        ) || images.find(image => image["#text"]);
+        const title = metadata.track_name || "Unknown track";
+        const artist = metadata.artist_name || "Unknown artist";
 
         listeningStatus.classList.toggle("is-playing", isPlaying);
 
@@ -361,36 +449,32 @@ async function updateListeningStatus() {
             ? "Now playing"
             : "Last played";
 
-        listeningTrack.textContent = track.name || "Unknown track";
+        listeningTrack.textContent = title;
         listeningArtist.textContent = artist;
 
-        listeningTrack.href = track.url ||
-            `https://www.last.fm/user/${encodeURIComponent(LASTFM_USERNAME)}`;
+        listeningTrack.href =
+            additional.origin_url || profileURL;
 
-        if (artwork?.["#text"]) {
-            listeningArtwork.src = artwork["#text"];
-            listeningArtwork.alt = `Album artwork for ${track.name}`;
-            listeningArtwork.hidden = false;
-        } else {
-            listeningArtwork.removeAttribute("src");
-            listeningArtwork.alt = "";
-            listeningArtwork.hidden = true;
-        }
+        // Retrieve album artwork.
+        setListeningArtwork(metadata, title);
 
     } catch (error) {
-        console.error("Last.fm status error:", error);
+        console.error("ListenBrainz status error:", error);
 
         listeningStatus.classList.remove("is-playing");
         listeningLabel.textContent = "Status unavailable";
-        listeningTrack.textContent = "View Last.fm profile";
+        listeningTrack.textContent = "View ListenBrainz profile";
         listeningArtist.textContent = "";
 
-        listeningTrack.href =
-            `https://www.last.fm/user/${encodeURIComponent(LASTFM_USERNAME)}`;
+        listeningTrack.href = profileURL;
 
+        listeningArtwork.onerror = null;
+        listeningArtwork.onload = null;
+        listeningArtwork.removeAttribute("src");
         listeningArtwork.hidden = true;
     }
 }
+
 
 updateListeningStatus();
 setInterval(updateListeningStatus, 30000);
